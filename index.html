@@ -1,0 +1,1437 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>산사랑 뒤풀이 정산</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f7f2;
+        --surface: #ffffff;
+        --surface-alt: #e9f0e7;
+        --text: #12211a;
+        --dim: #5d6f63;
+        --border: #d8e2d6;
+        --accent: #0b5d3b;
+        --accent-strong: #084a2f;
+        --on-accent: #ffffff;
+        --amber: #e89b00;
+        --amber-soft: #fdf0d3;
+        --red: #c24b3a;
+        --red-soft: #fbe9e5;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c1712;
+          --surface: #16241c;
+          --surface-alt: #1e3226;
+          --text: #eef5ee;
+          --dim: #a3b8a8;
+          --border: #2b4234;
+          --accent: #2ea36e;
+          --accent-strong: #0b5d3b;
+          --on-accent: #ffffff;
+          --amber: #f2b53a;
+          --amber-soft: #3a2f14;
+          --red: #e07a68;
+          --red-soft: #3d211c;
+        }
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: 6rem; }
+      body {
+        margin: 0;
+        font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+      button, input { min-height: 2.25rem; }
+      .num { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+      main {
+        width: 100%;
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 0 1rem 8rem;
+      }
+
+      /* title / date */
+      .title-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-top: 1.25rem;
+      }
+      h1 { margin: 0; font-size: 1.875rem; line-height: 2.25rem; font-weight: 900; letter-spacing: -0.025em; }
+      .subtitle { margin: 0.25rem 0 0; font-size: 0.875rem; line-height: 1.25rem; color: var(--dim); }
+      .date-input {
+        flex-shrink: 0;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        padding: 0.375rem 0.5rem;
+        font-size: 0.875rem;
+      }
+      .toolbar {
+        margin-top: 0.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .pill-btn {
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        padding: 0.375rem 0.875rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .pill-btn.danger { background: var(--red); border-color: transparent; color: #fff; font-weight: 700; }
+      .toolbar .confirm-text { font-size: 0.875rem; color: var(--dim); }
+      .notice { font-size: 0.875rem; font-weight: 500; color: var(--accent); }
+
+      /* summary hero */
+      .hero {
+        margin-top: 1.25rem;
+        border-radius: 1rem;
+        background: var(--accent-strong);
+        color: #fff;
+        padding: 1.25rem;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      }
+      .hero .hero-label { margin: 0; font-size: 0.875rem; font-weight: 500; color: rgba(255, 255, 255, 0.75); }
+      .hero .hero-total { margin: 0.25rem 0 0; font-size: 2.25rem; line-height: 2.5rem; font-weight: 900; }
+      .hero-chips { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.375rem; }
+      .hero-chip {
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 0.25rem 0.625rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .hero-chip.amber { background: var(--amber); color: #3a2a00; font-weight: 700; }
+      .hero-chip.white { background: #fff; color: var(--accent-strong); font-weight: 700; }
+      .hero-foot {
+        margin-top: 1rem;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 0.75rem;
+      }
+      .hero-foot p { margin: 0; }
+      .hero-foot .foot-label { font-size: 0.875rem; color: rgba(255, 255, 255, 0.75); }
+      .hero-foot .foot-value { font-size: 1.25rem; line-height: 1.75rem; font-weight: 700; }
+      .hero-foot .right { text-align: right; }
+      .hero-foot .right .foot-value { font-weight: 900; color: var(--amber); }
+
+      /* step headings */
+      .step-head { margin-bottom: 0.75rem; display: flex; align-items: baseline; gap: 0.625rem; }
+      .step-badge {
+        display: flex;
+        height: 1.5rem;
+        width: 1.5rem;
+        flex-shrink: 0;
+        transform: translateY(0.125rem);
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: var(--accent);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--on-accent);
+      }
+      .step-head h2 { margin: 0; font-size: 1.125rem; line-height: 1.75rem; font-weight: 700; }
+      .step-head .hint { font-size: 0.875rem; color: var(--dim); }
+
+      section.rounds-section { margin-top: 2rem; }
+      section.result-section { margin-top: 2.25rem; }
+      .rounds-list { display: flex; flex-direction: column; gap: 1rem; }
+      .round-card {
+        border-radius: 1rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 1rem;
+      }
+      .round-top { display: flex; align-items: center; gap: 0.5rem; }
+      .round-label-input {
+        width: 4rem;
+        flex-shrink: 0;
+        border: none;
+        border-radius: 0.5rem;
+        background: var(--accent);
+        color: var(--on-accent);
+        padding: 0.375rem 0.5rem;
+        text-align: center;
+        font-weight: 900;
+        outline: none;
+      }
+      .round-place-input {
+        min-width: 0;
+        flex: 1;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        padding: 0.375rem 0.625rem;
+        font-size: 0.875rem;
+        outline: none;
+      }
+      .round-place-input:focus { border-color: var(--accent); }
+      .round-delete {
+        flex-shrink: 0;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--dim);
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+      }
+
+      .round-grid {
+        margin-top: 0.75rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0.75rem;
+      }
+      .round-grid > * { min-width: 0; }
+      .round-grid .full { grid-column: span 2; }
+      .field-label {
+        margin-bottom: 0.375rem;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .field-label .manwon { font-size: 0.75rem; font-weight: 400; color: var(--dim); }
+      .amount-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 0 0.75rem;
+      }
+      .amount-wrap:focus-within { border-color: var(--accent); }
+      .amount-wrap.accent { border-color: color-mix(in srgb, var(--red) 50%, transparent); }
+      .amount-wrap input {
+        min-width: 0;
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: var(--text);
+        padding: 0.625rem 0;
+        text-align: right;
+        font-size: 1.125rem;
+        font-weight: 700;
+        outline: none;
+      }
+      .amount-wrap input::placeholder { font-size: 1rem; font-weight: 400; color: var(--dim); }
+      .amount-wrap .won { flex-shrink: 0; font-size: 0.875rem; color: var(--dim); }
+
+      .count-label { margin-bottom: 0.375rem; display: block; font-size: 0.875rem; font-weight: 500; }
+      .count-wrap {
+        display: flex;
+        align-items: stretch;
+        overflow: hidden;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .count-wrap:focus-within { border-color: var(--accent); }
+      .count-btn {
+        width: 2.75rem;
+        flex-shrink: 0;
+        border: none;
+        background: transparent;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--accent);
+        padding: 0;
+      }
+      .count-btn:disabled { opacity: 0.3; cursor: default; }
+      .count-center {
+        display: flex;
+        min-width: 0;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        gap: 0.125rem;
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+      }
+      .count-center input {
+        width: 2.5rem;
+        min-width: 0;
+        border: none;
+        background: transparent;
+        color: var(--text);
+        padding: 0.625rem 0;
+        text-align: center;
+        font-size: 1.125rem;
+        font-weight: 700;
+        outline: none;
+      }
+      .count-center .myeong { flex-shrink: 0; font-size: 0.875rem; color: var(--dim); }
+
+      /* 주류·비주류 따로 계산 여부 */
+      .split-label { margin-bottom: 0.375rem; display: block; font-size: 0.875rem; font-weight: 500; }
+      .split-toggle {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        overflow: hidden;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .split-toggle button {
+        border: none;
+        background: transparent;
+        color: var(--dim);
+        padding: 0.625rem 0;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+      .split-toggle button + button { border-left: 1px solid var(--border); }
+      .split-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+      .split-display {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface-alt);
+        color: var(--text);
+        padding: 0.625rem 0.875rem;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        text-align: left;
+      }
+      .split-display .change { flex-shrink: 0; font-size: 0.875rem; font-weight: 500; color: var(--accent); }
+
+      /* 비주류 인원 선택 창 */
+      .picker-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.45);
+      }
+      .picker-sheet {
+        width: 100%;
+        max-width: 28rem;
+        max-height: 85vh;
+        overflow-y: auto;
+        border-radius: 1rem 1rem 0 0;
+        background: var(--surface);
+        color: var(--text);
+        padding: 1.25rem 1rem calc(1rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      @media (min-width: 30rem) {
+        .picker-overlay { align-items: center; padding: 1rem; }
+        .picker-sheet { border-radius: 1rem; padding-bottom: 1.25rem; }
+      }
+      .picker-sheet h2 { margin: 0; font-size: 1.125rem; font-weight: 900; }
+      .picker-sub { margin: 0.375rem 0 0; font-size: 0.875rem; color: var(--dim); }
+      .picker-grid {
+        margin-top: 1rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr));
+        gap: 0.5rem;
+      }
+      .picker-grid button {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--text);
+        padding: 0.75rem 0;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+      .picker-grid button[aria-pressed="true"] {
+        border-color: transparent;
+        background: var(--accent);
+        color: var(--on-accent);
+      }
+      .picker-empty { margin: 1rem 0 0; font-size: 0.9375rem; font-weight: 500; }
+      .picker-close {
+        margin-top: 1rem;
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--text);
+        padding: 0.75rem;
+        font-weight: 700;
+      }
+
+      .round-helper { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--dim); }
+      .round-result { margin-top: 0.75rem; border-top: 1px dashed var(--border); padding-top: 0.75rem; }
+      .round-result .line { margin: 0; font-size: 1rem; font-weight: 900; }
+      .round-result .line .sub { margin-left: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--dim); }
+      .share-grid { margin-top: 0.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
+      .share-box { border-radius: var(--radius); background: var(--surface-alt); padding: 0.625rem 0.75rem; }
+      .share-box .who { margin: 0; font-size: 0.875rem; font-weight: 500; color: var(--dim); }
+      .share-box .amt { margin: 0; font-size: 1.25rem; line-height: 1.75rem; font-weight: 900; }
+      .share-box .note { margin: 0; font-size: 0.75rem; color: var(--dim); }
+      .warning {
+        margin: 0.5rem 0 0;
+        border-radius: 0.5rem;
+        background: var(--amber-soft);
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .add-round {
+        margin-top: 0.75rem;
+        width: 100%;
+        border-radius: 1rem;
+        border: 1px dashed var(--accent);
+        background: var(--surface);
+        color: var(--accent);
+        padding: 0.75rem;
+        font-weight: 700;
+      }
+
+      /* result */
+      .empty-note {
+        margin: 0.75rem 0 0;
+        border-radius: var(--radius);
+        border: 1px dashed var(--border);
+        background: var(--surface);
+        padding: 1.25rem 1rem;
+        text-align: center;
+        font-size: 0.875rem;
+        color: var(--dim);
+      }
+      .sum-grid { margin-top: 0.75rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
+      .sum-grid > * { min-width: 0; }
+      .sum-box { border-radius: 1rem; padding: 1rem; }
+      .sum-box.green { background: var(--accent-strong); color: #fff; }
+      .sum-box.plain { border: 1px solid var(--border); background: var(--surface); }
+      .sum-box .who { margin: 0; font-size: 0.875rem; font-weight: 500; }
+      .sum-box.green .who { color: rgba(255, 255, 255, 0.75); }
+      .sum-box.plain .who { color: var(--dim); }
+      .sum-box .who .sub { display: block; font-size: 0.75rem; }
+      .sum-box .amt { margin: 0.25rem 0 0; font-size: 1.5rem; line-height: 2rem; font-weight: 900; }
+      .sum-box .breakdown { margin: 0.125rem 0 0; font-size: 0.75rem; }
+      .sum-box.green .breakdown { color: rgba(255, 255, 255, 0.7); }
+      .sum-box.plain .breakdown { color: var(--dim); }
+      .guide {
+        margin: 0.75rem 0 0;
+        border-radius: var(--radius);
+        background: var(--surface-alt);
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+        line-height: 1.625;
+      }
+      .active-list {
+        margin: 0.75rem 0 0;
+        padding: 0 1rem;
+        list-style: none;
+        border-radius: 1rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .active-list li { padding: 0.75rem 0; }
+      .active-list li + li { border-top: 1px solid var(--border); }
+      .active-list .row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+      .active-list p { margin: 0; }
+      .active-list .name { font-weight: 700; }
+      .active-list .name .place { margin-left: 0.375rem; font-size: 0.875rem; font-weight: 500; color: var(--dim); }
+      .active-list .total { font-weight: 900; }
+      .active-list .meta { margin-top: 0.125rem; font-size: 0.875rem; color: var(--dim); }
+      .active-list .shares { margin-top: 0.125rem; font-size: 0.875rem; }
+      .amber-note {
+        margin: 0.75rem 0 0;
+        border-radius: var(--radius);
+        background: var(--amber-soft);
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .copy-btn {
+        margin-top: 1rem;
+        width: 100%;
+        border: none;
+        border-radius: 1rem;
+        background: var(--accent);
+        color: var(--on-accent);
+        padding: 0.875rem;
+        font-size: 1rem;
+        font-weight: 900;
+      }
+      .copy-caption { margin: 0.375rem 0 0; text-align: center; font-size: 0.875rem; color: var(--dim); }
+
+      /* rounding unit */
+      .unit-picker {
+        margin-top: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.5rem;
+      }
+      .unit-picker .unit-label { flex-shrink: 0; font-size: 0.75rem; color: var(--dim); }
+      .unit-options {
+        display: grid;
+        width: 14rem;
+        flex-shrink: 0;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.125rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 0.125rem;
+      }
+      .unit-options button {
+        min-height: 0;
+        border: none;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--dim);
+        padding: 0.25rem 0;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+      .unit-options button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+      /* sticky bottom bar */
+      .bottom-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-top: 1px solid var(--border);
+        background: color-mix(in srgb, var(--surface) 95%, transparent);
+        backdrop-filter: blur(8px);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .bottom-inner {
+        width: 100%;
+        max-width: 42rem;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+      }
+      .bottom-summary { min-width: 0; flex: 1; }
+      .bottom-summary p {
+        margin: 0;
+        font-size: 0.875rem;
+        color: var(--dim);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .bottom-summary .grand { font-size: 1rem; color: var(--text); }
+      .bottom-summary .rem { color: var(--accent); }
+      /* 휴대폰에서는 상단을 조금 조여 1차 참석 인원 줄이 아래 고정 바에 가리지 않게 해요 */
+      @media (max-width: 30rem) {
+        .title-row { padding-top: 0.75rem; }
+        h1 { font-size: 1.625rem; line-height: 2rem; }
+        .subtitle { font-size: 0.8125rem; }
+        .toolbar { margin-top: 0.5rem; }
+        .hero { margin-top: 0.875rem; padding: 1rem; }
+        .hero .hero-total { font-size: 2rem; line-height: 2.25rem; }
+        .hero-chips { margin-top: 0.5rem; }
+        .hero-foot { margin-top: 0.75rem; padding-top: 0.5rem; }
+        section.rounds-section { margin-top: 1.25rem; }
+        .step-head { margin-bottom: 0.5rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- title / date -->
+      <div class="title-row">
+        <div>
+          <h1>산사랑 뒤풀이 정산</h1>
+          <p class="subtitle">차수마다 총액과 인원수만 넣으면 1인당 금액과 잔금을 계산해요.</p>
+        </div>
+        <input type="date" class="date-input" id="date-input" aria-label="뒤풀이 날짜" />
+      </div>
+      <div class="toolbar">
+        <span id="toolbar-actions"></span>
+        <span class="notice" id="notice" role="status" hidden></span>
+      </div>
+
+      <!-- summary hero -->
+      <section class="hero" aria-label="정산 요약">
+        <p class="hero-label">총 합계</p>
+        <p class="hero-total num" id="hero-total">0원</p>
+        <div class="hero-chips num" id="hero-chips"></div>
+        <div class="hero-foot num">
+          <div>
+            <p class="foot-label">걷을 금액 합계</p>
+            <p class="foot-value" id="hero-collected">0원</p>
+          </div>
+          <div class="right">
+            <p class="foot-label" id="hero-remainder-label">잔금</p>
+            <p class="foot-value" id="hero-remainder">0원</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- rounds -->
+      <section class="rounds-section" aria-label="차수별 입력">
+        <div class="step-head">
+          <span class="step-badge">1</span>
+          <h2>1차 · 2차 · 3차 입력</h2>
+          <span class="hint">총액과 인원수만 넣어요</span>
+        </div>
+        <div class="rounds-list" id="rounds-list"></div>
+        <button type="button" class="add-round" id="add-round" hidden></button>
+      </section>
+
+      <!-- result -->
+      <section class="result-section" aria-label="정산 결과">
+        <div class="step-head">
+          <span class="step-badge">2</span>
+          <h2>합산 결과</h2>
+          <span class="hint">1차+2차+3차</span>
+        </div>
+        <div id="result-body"></div>
+      </section>
+
+      <!-- rounding unit -->
+      <div class="unit-picker">
+        <span class="unit-label">1인당 금액 올림 단위</span>
+        <div class="unit-options" role="group" aria-label="1인당 금액 올림 단위" id="unit-options"></div>
+      </div>
+    </main>
+
+    <!-- sticky bottom bar -->
+    <div class="bottom-bar">
+      <div class="bottom-inner">
+        <div class="bottom-summary num">
+          <p>총 합계 <strong class="grand" id="bar-total">0원</strong></p>
+          <p id="bar-line"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 비주류 인원 선택 창 -->
+    <div class="picker-overlay" id="picker-overlay" hidden>
+      <div class="picker-sheet" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+        <h2 id="picker-title">비주류 인원 선택</h2>
+        <p class="picker-sub" id="picker-sub"></p>
+        <div class="picker-grid num" id="picker-grid"></div>
+        <button type="button" class="picker-close" id="picker-close">닫기</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        var MAX_ROUNDS = 3;
+        var MAX_PEOPLE = 50;
+
+        function uid() {
+          return Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        }
+        function todayStr() {
+          var now = new Date();
+          var y = now.getFullYear();
+          var m = String(now.getMonth() + 1).padStart(2, "0");
+          var d = String(now.getDate()).padStart(2, "0");
+          return y + "-" + m + "-" + d;
+        }
+        function makeRound(label) {
+          return {
+            id: uid(),
+            label: label,
+            place: "",
+            totalAmount: 0,
+            alcoholAmount: 0,
+            sponsorshipAmount: 0,
+            participantCount: 0,
+            splitAlcohol: false,
+            nonDrinkerCount: 0
+          };
+        }
+        function defaultPayload() {
+          return {
+            rounds: [makeRound("1차"), makeRound("2차"), makeRound("3차")],
+            roundingUnit: 1000
+          };
+        }
+        // "1차"처럼 숫자로 된 기본 이름은 항상 화면 순서대로 1차·2차·3차가 되게 맞춰요.
+        // 직접 바꾼 이름(예: 회식)은 그대로 둡니다.
+        function isDefaultLabel(label) {
+          return /^\d+차$/.test(String(label).trim());
+        }
+        function renumberRounds(rounds) {
+          return rounds.map(function (round, i) {
+            return isDefaultLabel(round.label)
+              ? Object.assign({}, round, { label: i + 1 + "차" })
+              : round;
+          });
+        }
+        function clampCount(value, max) {
+          var n = typeof value === "number" && isFinite(value) ? Math.floor(value) : 0;
+          return Math.min(Math.max(n, 0), max);
+        }
+        function fmt(n) {
+          return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+        function won(n) { return fmt(n) + "원"; }
+        function manwon(n) {
+          if (n < 10000) return "";
+          var v = n / 10000;
+          return (Number.isInteger(v) ? v : v.toFixed(1)) + "만원";
+        }
+        function esc(s) {
+          return String(s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        /* ---------------- calculation (오리지널과 동일) ---------------- */
+        function calculate(payload) {
+          var unit = payload.roundingUnit;
+          function roundUp(exact) {
+            return exact <= 0 ? 0 : Math.ceil((exact - 1e-6) / unit) * unit;
+          }
+          var rounds = payload.rounds.map(function (round) {
+            var total = round.totalAmount;
+            var sponsorship = round.sponsorshipAmount;
+            var nonDrinkerCount = round.splitAlcohol
+              ? Math.min(Math.max(round.nonDrinkerCount, 0), round.participantCount)
+              : 0;
+            var drinkerCount = round.participantCount - nonDrinkerCount;
+            var warnings = [];
+
+            // 아니오(따로 계산 안 함)일 때는 별도 정산 술값을 계산에서 빼요.
+            var alcohol = round.splitAlcohol ? Math.min(round.alcoholAmount, total) : 0;
+            if (round.splitAlcohol && round.alcoholAmount > total) {
+              warnings.push(round.label + " 별도 정산 술값이 총액보다 커요. 총액 안에서 술값만 따로 적어 주세요.");
+            }
+            if (sponsorship > 0 && total === 0) {
+              warnings.push(round.label + " 총액을 입력해 주세요.");
+            } else if (sponsorship > total) {
+              warnings.push(round.label + " 찬조금이 총액보다 커요. 남는 금액은 잔금으로 계산했어요.");
+            }
+            var commonPool = total - alcohol;
+            var commonToSplit = Math.max(commonPool - sponsorship, 0);
+            var alcoholToSplit = Math.max(alcohol - Math.max(sponsorship - commonPool, 0), 0);
+
+            var commonPer = round.participantCount > 0 ? commonToSplit / round.participantCount : 0;
+            var alcoholPer = 0;
+            var alcoholForAll = alcoholToSplit > 0 && drinkerCount === 0 && round.participantCount > 0;
+            if (total > 0 && round.participantCount === 0) {
+              warnings.push(round.label + " 참석 인원을 입력해 주세요.");
+            } else if (alcoholForAll) {
+              warnings.push(
+                round.label + " 비주류 인원이 참석 인원과 같아 별도 정산 술값을 참석자 전원에게 나눴어요. 비주류 인원을 확인해 주세요."
+              );
+              alcoholPer = alcoholToSplit / round.participantCount;
+            } else if (drinkerCount > 0) {
+              alcoholPer = alcoholToSplit / drinkerCount;
+            }
+            var drinkerExact = commonPer + alcoholPer;
+            var nonDrinkerExact = commonPer + (alcoholForAll ? alcoholPer : 0);
+            var drinkerShare = roundUp(drinkerExact);
+            var nonDrinkerShare = roundUp(nonDrinkerExact);
+            var collected = drinkerCount * drinkerShare + nonDrinkerCount * nonDrinkerShare;
+            return {
+              round: round,
+              total: total,
+              splitAmount: Math.max(total - sponsorship, 0),
+              drinkerCount: drinkerCount,
+              nonDrinkerCount: nonDrinkerCount,
+              alcoholPer: alcoholPer,
+              drinkerExact: drinkerExact,
+              nonDrinkerExact: nonDrinkerExact,
+              drinkerShare: drinkerShare,
+              nonDrinkerShare: nonDrinkerShare,
+              collected: collected,
+              remainder: collected + sponsorship - total,
+              warnings: warnings
+            };
+          });
+
+          var grandTotal = rounds.reduce(function (s, r) { return s + r.total; }, 0);
+          var sponsorshipTotal = payload.rounds.reduce(function (s, r) { return s + r.sponsorshipAmount; }, 0);
+          var collectedTotal = rounds.reduce(function (s, r) { return s + r.collected; }, 0);
+          return {
+            rounds: rounds,
+            grandTotal: grandTotal,
+            alcoholTotal: payload.rounds.reduce(function (s, r) {
+              return s + (r.splitAlcohol ? r.alcoholAmount : 0);
+            }, 0),
+            sponsorshipTotal: sponsorshipTotal,
+            splitTotal: Math.max(grandTotal - sponsorshipTotal, 0),
+            collectedTotal: collectedTotal,
+            remainder: collectedTotal + sponsorshipTotal - grandTotal,
+            drinkerAllExact: rounds.reduce(function (s, r) { return s + r.drinkerExact; }, 0),
+            drinkerAllShare: rounds.reduce(function (s, r) { return s + r.drinkerShare; }, 0),
+            nonDrinkerAllExact: rounds.reduce(function (s, r) { return s + r.nonDrinkerExact; }, 0),
+            nonDrinkerAllShare: rounds.reduce(function (s, r) { return s + r.nonDrinkerShare; }, 0)
+          };
+        }
+
+        /* ---------------- state ---------------- */
+        var date = todayStr();
+        var payload = defaultPayload();
+        var notice = "";
+        var confirmReset = false;
+        var calc = calculate(payload);
+
+        var dateInput = document.getElementById("date-input");
+        var toolbarActions = document.getElementById("toolbar-actions");
+        var noticeEl = document.getElementById("notice");
+        var roundsList = document.getElementById("rounds-list");
+        var addRoundBtn = document.getElementById("add-round");
+        var resultBody = document.getElementById("result-body");
+        var unitOptions = document.getElementById("unit-options");
+        var pickerOverlay = document.getElementById("picker-overlay");
+        var pickerSub = document.getElementById("picker-sub");
+        var pickerGrid = document.getElementById("picker-grid");
+        var pickerClose = document.getElementById("picker-close");
+
+        dateInput.value = date;
+        dateInput.addEventListener("change", function () {
+          date = dateInput.value || todayStr();
+          dateInput.value = date;
+        });
+
+        function setNotice(msg) {
+          notice = msg;
+          noticeEl.textContent = msg;
+          noticeEl.hidden = !msg;
+        }
+
+        function updateRound(roundId, patch) {
+          payload = {
+            roundingUnit: payload.roundingUnit,
+            rounds: payload.rounds.map(function (r) {
+              if (r.id !== roundId) return r;
+              var next = Object.assign({}, r, patch);
+              next.participantCount = clampCount(next.participantCount, MAX_PEOPLE);
+              next.nonDrinkerCount = clampCount(next.nonDrinkerCount, next.participantCount);
+              return next;
+            })
+          };
+          update();
+        }
+
+        /* ---------------- 비주류 인원 선택 창 ---------------- */
+        var pickerRoundId = null;
+        var pickerRevertOnCancel = false;
+
+        function openPicker(roundId, revertOnCancel) {
+          var round = payload.rounds.filter(function (r) { return r.id === roundId; })[0];
+          if (!round) return;
+          pickerRoundId = roundId;
+          pickerRevertOnCancel = revertOnCancel;
+          pickerGrid.innerHTML = "";
+          if (round.participantCount <= 0) {
+            pickerSub.textContent = round.label + " 참석 인원을 먼저 입력해 주세요.";
+            var empty = document.createElement("p");
+            empty.className = "picker-empty";
+            empty.textContent = "참석 인원을 넣으면 그 안에서 비주류 인원을 고를 수 있어요.";
+            pickerGrid.appendChild(empty);
+          } else {
+            pickerSub.textContent =
+              round.label + " 참석 " + round.participantCount +
+              "명 중 술 안 마신(비주류) 인원을 골라 주세요.";
+            for (var n = 0; n <= round.participantCount; n++) {
+              (function (count) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = count + "명";
+                btn.setAttribute("aria-pressed", count === round.nonDrinkerCount ? "true" : "false");
+                btn.setAttribute("aria-label", "비주류 " + count + "명");
+                btn.addEventListener("click", function () {
+                  pickerRevertOnCancel = false;
+                  updateRound(roundId, { splitAlcohol: true, nonDrinkerCount: count });
+                  closePicker();
+                });
+                pickerGrid.appendChild(btn);
+              })(n);
+            }
+          }
+          pickerOverlay.hidden = false;
+          var selected = pickerGrid.querySelector('[aria-pressed="true"]');
+          (selected || pickerClose).focus();
+        }
+
+        function closePicker() {
+          pickerOverlay.hidden = true;
+          var roundId = pickerRoundId;
+          pickerRoundId = null;
+          if (roundId && cardRefs[roundId]) cardRefs[roundId].splitYes.focus();
+        }
+
+        function cancelPicker() {
+          var roundId = pickerRoundId;
+          var revert = pickerRevertOnCancel;
+          pickerRevertOnCancel = false;
+          closePicker();
+          if (revert && roundId) {
+            updateRound(roundId, { splitAlcohol: false, nonDrinkerCount: 0 });
+          }
+        }
+
+        pickerClose.addEventListener("click", cancelPicker);
+        pickerOverlay.addEventListener("click", function (event) {
+          if (event.target === pickerOverlay) cancelPicker();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && !pickerOverlay.hidden) cancelPicker();
+        });
+
+        /* ---------------- round cards ---------------- */
+        var cardRefs = {}; // round id -> refs
+
+        function amountField(label, ariaLabel, placeholder, accent) {
+          var wrap = document.createElement("label");
+          wrap.style.display = "block";
+          wrap.innerHTML =
+            '<span class="field-label"><span>' + esc(label) + '</span><span class="manwon" data-role="manwon"></span></span>' +
+            '<span class="amount-wrap' + (accent ? " accent" : "") + '">' +
+              '<input class="num" inputmode="numeric" aria-label="' + esc(ariaLabel) + '" placeholder="' + esc(placeholder) + '" />' +
+              '<span class="won">원</span>' +
+            "</span>";
+          return wrap;
+        }
+
+        function countField(label, ariaLabel) {
+          var wrap = document.createElement("div");
+          wrap.innerHTML =
+            '<span class="count-label">' + esc(label) + "</span>" +
+            '<div class="count-wrap">' +
+              '<button type="button" class="count-btn" data-role="minus" aria-label="' + esc(ariaLabel) + ' 줄이기">−</button>' +
+              '<span class="count-center">' +
+                '<input class="num" inputmode="numeric" aria-label="' + esc(ariaLabel) + '" value="0" />' +
+                '<span class="myeong">명</span>' +
+              "</span>" +
+              '<button type="button" class="count-btn" data-role="plus" aria-label="' + esc(ariaLabel) + ' 늘리기">+</button>' +
+            "</div>";
+          return wrap;
+        }
+
+        function buildCards() {
+          roundsList.innerHTML = "";
+          cardRefs = {};
+          payload.rounds.forEach(function (round) {
+            var card = document.createElement("article");
+            card.className = "round-card";
+
+            var top = document.createElement("div");
+            top.className = "round-top";
+            top.innerHTML =
+              '<input class="round-label-input" aria-label="' + esc(round.label) + ' 이름" />' +
+              '<input class="round-place-input" aria-label="' + esc(round.label) + ' 장소" placeholder="장소 (선택)" />' +
+              '<button type="button" class="round-delete" aria-label="' + esc(round.label) + ' 삭제">삭제</button>';
+            card.appendChild(top);
+
+            var grid = document.createElement("div");
+            grid.className = "round-grid";
+            // 입력 순서: 총액 → 참석 인원(옆에 찬조금) → 주류·비주류 질문.
+            // 예를 눌렀을 때만 비주류 인원과 별도 정산 술값 칸이 나타나요.
+            var totalField = amountField("총액", round.label + " 총액", "0", false);
+            totalField.className = "full";
+            var participantField = countField("참석 인원", round.label + " 참석 인원");
+            var sponsorshipField = amountField("찬조금", round.label + " 찬조금", "(선택)", false);
+            var splitField = document.createElement("div");
+            splitField.className = "full";
+            splitField.innerHTML =
+              '<span class="split-label">주류/비주류 따로 계산하실 건가요?</span>' +
+              '<div class="split-toggle" role="group" aria-label="' + esc(round.label) + ' 주류/비주류 따로 계산">' +
+                '<button type="button" data-role="split-no" aria-pressed="true">아니오</button>' +
+                '<button type="button" data-role="split-yes" aria-pressed="false">예</button>' +
+              "</div>";
+            var splitDisplay = document.createElement("button");
+            splitDisplay.type = "button";
+            splitDisplay.className = "num split-display full";
+            splitDisplay.hidden = true;
+            var alcoholField = amountField("별도 정산 술값", round.label + " 별도 정산 술값", "(선택)", true);
+            alcoholField.className = "full";
+            alcoholField.hidden = true;
+            grid.appendChild(totalField);
+            grid.appendChild(participantField);
+            grid.appendChild(sponsorshipField);
+            grid.appendChild(splitField);
+            grid.appendChild(splitDisplay);
+            grid.appendChild(alcoholField);
+            card.appendChild(grid);
+
+            var helper = document.createElement("p");
+            helper.className = "num round-helper";
+            card.appendChild(helper);
+
+            var result = document.createElement("div");
+            result.className = "num round-result";
+            card.appendChild(result);
+
+            var warnings = document.createElement("div");
+            card.appendChild(warnings);
+
+            roundsList.appendChild(card);
+
+            var refs = {
+              labelInput: top.querySelector(".round-label-input"),
+              placeInput: top.querySelector(".round-place-input"),
+              deleteBtn: top.querySelector(".round-delete"),
+              total: { input: totalField.querySelector("input"), manwon: totalField.querySelector('[data-role="manwon"]') },
+              alcoholField: alcoholField,
+              alcohol: { input: alcoholField.querySelector("input"), manwon: alcoholField.querySelector('[data-role="manwon"]') },
+              sponsorship: { input: sponsorshipField.querySelector("input"), manwon: sponsorshipField.querySelector('[data-role="manwon"]') },
+              participant: {
+                input: participantField.querySelector("input"),
+                minus: participantField.querySelector('[data-role="minus"]'),
+                plus: participantField.querySelector('[data-role="plus"]')
+              },
+              splitNo: splitField.querySelector('[data-role="split-no"]'),
+              splitYes: splitField.querySelector('[data-role="split-yes"]'),
+              splitDisplay: splitDisplay,
+              helper: helper,
+              result: result,
+              warnings: warnings
+            };
+            cardRefs[round.id] = refs;
+
+            refs.labelInput.value = round.label;
+            refs.placeInput.value = round.place;
+
+            refs.labelInput.addEventListener("input", function () {
+              updateRound(round.id, { label: refs.labelInput.value });
+            });
+            refs.labelInput.addEventListener("change", function () {
+              // 숫자 이름으로 바꿨으면 순서에 맞는 차수로 되돌려 겹치지 않게 해요.
+              payload = {
+                roundingUnit: payload.roundingUnit,
+                rounds: renumberRounds(payload.rounds)
+              };
+              buildCards();
+              update();
+            });
+            refs.placeInput.addEventListener("input", function () {
+              updateRound(round.id, { place: refs.placeInput.value });
+            });
+            refs.deleteBtn.addEventListener("click", function () {
+              if (payload.rounds.length <= 1) return;
+              payload = {
+                roundingUnit: payload.roundingUnit,
+                rounds: renumberRounds(
+                  payload.rounds.filter(function (r) { return r.id !== round.id; })
+                )
+              };
+              buildCards();
+              update();
+            });
+
+            [
+              ["total", "totalAmount"],
+              ["alcohol", "alcoholAmount"],
+              ["sponsorship", "sponsorshipAmount"]
+            ].forEach(function (pair) {
+              var input = refs[pair[0]].input;
+              input.addEventListener("input", function () {
+                var digits = input.value.replace(/[^0-9]/g, "").slice(0, 9);
+                var patch = {};
+                patch[pair[1]] = digits === "" ? 0 : Number(digits);
+                updateRound(round.id, patch);
+              });
+            });
+
+            (function () {
+              var field = refs.participant;
+              function current() {
+                var r = payload.rounds.filter(function (x) { return x.id === round.id; })[0];
+                return r ? r.participantCount : 0;
+              }
+              function set(v) {
+                updateRound(round.id, { participantCount: v });
+              }
+              field.minus.addEventListener("click", function () { set(current() - 1); });
+              field.plus.addEventListener("click", function () { set(current() + 1); });
+              field.input.addEventListener("focus", function () { field.input.select(); });
+              field.input.addEventListener("input", function () {
+                var digits = field.input.value.replace(/[^0-9]/g, "").slice(0, 2);
+                set(digits === "" ? 0 : Number(digits));
+              });
+            })();
+
+            refs.splitNo.addEventListener("click", function () {
+              updateRound(round.id, { splitAlcohol: false, nonDrinkerCount: 0 });
+            });
+            refs.splitYes.addEventListener("click", function () {
+              var r = payload.rounds.filter(function (x) { return x.id === round.id; })[0];
+              if (r && r.splitAlcohol) {
+                openPicker(round.id, false);
+              } else {
+                updateRound(round.id, { splitAlcohol: true });
+                openPicker(round.id, true);
+              }
+            });
+            refs.splitDisplay.addEventListener("click", function () {
+              openPicker(round.id, false);
+            });
+          });
+        }
+
+        addRoundBtn.addEventListener("click", function () {
+          if (payload.rounds.length >= MAX_ROUNDS) return;
+          payload = {
+            roundingUnit: payload.roundingUnit,
+            rounds: renumberRounds(
+              payload.rounds.concat([makeRound(payload.rounds.length + 1 + "차")])
+            )
+          };
+          buildCards();
+          update();
+        });
+
+        /* ---------------- toolbar ---------------- */
+        function renderToolbar() {
+          if (confirmReset) {
+            toolbarActions.innerHTML =
+              '<span class="confirm-text">입력한 내용을 지우고 새로 시작할까요?</span> ' +
+              '<button type="button" class="pill-btn danger" id="btn-reset-confirm">새로 시작</button> ' +
+              '<button type="button" class="pill-btn" id="btn-reset-cancel">취소</button>';
+            document.getElementById("btn-reset-confirm").addEventListener("click", resetAll);
+            document.getElementById("btn-reset-cancel").addEventListener("click", function () {
+              confirmReset = false;
+              renderToolbar();
+            });
+          } else {
+            toolbarActions.innerHTML = '<button type="button" class="pill-btn" id="btn-reset">새 정산</button>';
+            document.getElementById("btn-reset").addEventListener("click", function () {
+              confirmReset = true;
+              renderToolbar();
+            });
+          }
+        }
+
+        function resetAll() {
+          date = todayStr();
+          dateInput.value = date;
+          payload = defaultPayload();
+          confirmReset = false;
+          renderToolbar();
+          buildCards();
+          update();
+          setNotice("새 정산을 시작했어요.");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* ---------------- copy ---------------- */
+        function buildCopyText() {
+          var blocks = [];
+          calc.rounds.forEach(function (rc) {
+            if (rc.total === 0) return;
+            // 제목은 입력된 순서대로 1차·2차·3차로 매겨요.
+            // 앞 차수를 비워 두거나 이름을 겹치게 바꿨어도 복사본에서는 겹치지 않습니다.
+            // 직접 바꾼 이름은 그대로 씁니다.
+            var title = isDefaultLabel(rc.round.label)
+              ? blocks.length + 1 + "차"
+              : rc.round.label.trim() || blocks.length + 1 + "차";
+            var lines = ["■ " + title, ""];
+            if (rc.drinkerCount > 0 && rc.nonDrinkerCount > 0 && rc.drinkerShare !== rc.nonDrinkerShare) {
+              lines.push(
+                "입금: 술 마신 " + rc.drinkerCount + "인 × " + won(rc.drinkerShare) +
+                  " = " + won(rc.drinkerCount * rc.drinkerShare)
+              );
+              lines.push(
+                "입금: 술 안 마신 " + rc.nonDrinkerCount + "인 × " + won(rc.nonDrinkerShare) +
+                  " = " + won(rc.nonDrinkerCount * rc.nonDrinkerShare)
+              );
+            } else {
+              var share = rc.drinkerCount > 0 ? rc.drinkerShare : rc.nonDrinkerShare;
+              lines.push(
+                "입금: " + rc.round.participantCount + "인 × " + won(share) +
+                  " = " + won(rc.collected)
+              );
+            }
+            if (rc.round.sponsorshipAmount > 0) {
+              lines.push("찬조금: " + won(rc.round.sponsorshipAmount));
+            }
+            lines.push("지불: " + won(rc.total));
+            lines.push("잔금: " + won(rc.remainder));
+            blocks.push(lines.join("\n"));
+          });
+          return blocks.join("\n\n\n");
+        }
+
+        function copyResult() {
+          var text = buildCopyText();
+          function done() { setNotice("정산 결과를 복사했어요. 카톡에 붙여넣어 보내세요."); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            if (ok) done(); else setNotice("복사하지 못했어요.");
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } else {
+            fallback();
+          }
+        }
+
+        /* ---------------- unit picker ---------------- */
+        [1, 10, 100, 1000].forEach(function (unit) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "num";
+          btn.textContent = fmt(unit) + "원";
+          btn.setAttribute("aria-label", fmt(unit) + "원 단위로 올림");
+          btn.setAttribute("data-unit", String(unit));
+          btn.addEventListener("click", function () {
+            payload = { rounds: payload.rounds, roundingUnit: unit };
+            update();
+          });
+          unitOptions.appendChild(btn);
+        });
+
+        /* ---------------- render ---------------- */
+        function syncAmount(ref, value) {
+          var display = value === 0 ? "" : fmt(value);
+          if (ref.input.value !== display) ref.input.value = display;
+          ref.manwon.textContent = value > 0 ? manwon(value) : "";
+        }
+        function syncCount(ref, value, max) {
+          if (document.activeElement !== ref.input || ref.input.value !== String(value)) {
+            // 입력 중에도 오리지널처럼 숫자로 맞춰 보여줘요.
+            if (ref.input.value !== String(value)) ref.input.value = String(value);
+          }
+          ref.minus.disabled = value <= 0;
+          ref.plus.disabled = value >= max;
+        }
+
+        function update() {
+          calc = calculate(payload);
+          var hasResult = calc.grandTotal > 0;
+          var activeRounds = calc.rounds.filter(function (rc) { return rc.total > 0; });
+
+          /* hero */
+          document.getElementById("hero-total").textContent = won(calc.grandTotal);
+          var chips = calc.rounds.map(function (rc) {
+            return '<span class="hero-chip">' + esc(rc.round.label) + " " + won(rc.total) + "</span>";
+          });
+          if (calc.alcoholTotal > 0) {
+            chips.push('<span class="hero-chip amber">별도 정산 술값 ' + won(calc.alcoholTotal) + "</span>");
+          }
+          if (calc.sponsorshipTotal > 0) {
+            chips.push(
+              '<span class="hero-chip white">찬조금 ' + won(calc.sponsorshipTotal) +
+                " 제외 · 나눌 금액 " + won(calc.splitTotal) + "</span>"
+            );
+          }
+          document.getElementById("hero-chips").innerHTML = chips.join("");
+          document.getElementById("hero-collected").textContent = won(calc.collectedTotal);
+          document.getElementById("hero-remainder-label").textContent = calc.remainder >= 0 ? "잔금" : "부족한 금액";
+          document.getElementById("hero-remainder").textContent = won(Math.abs(calc.remainder));
+
+          /* round cards */
+          calc.rounds.forEach(function (rc) {
+            var round = rc.round;
+            var refs = cardRefs[round.id];
+            if (!refs) return;
+            if (document.activeElement !== refs.labelInput && refs.labelInput.value !== round.label) {
+              refs.labelInput.value = round.label;
+            }
+            if (document.activeElement !== refs.placeInput && refs.placeInput.value !== round.place) {
+              refs.placeInput.value = round.place;
+            }
+            refs.deleteBtn.hidden = payload.rounds.length <= 1;
+            syncAmount(refs.total, round.totalAmount);
+            syncAmount(refs.alcohol, round.alcoholAmount);
+            syncAmount(refs.sponsorship, round.sponsorshipAmount);
+            syncCount(refs.participant, round.participantCount, MAX_PEOPLE);
+            refs.splitNo.setAttribute("aria-pressed", round.splitAlcohol ? "false" : "true");
+            refs.splitYes.setAttribute("aria-pressed", round.splitAlcohol ? "true" : "false");
+            refs.splitDisplay.hidden = !round.splitAlcohol;
+            refs.alcoholField.hidden = !round.splitAlcohol;
+            if (round.splitAlcohol) {
+              refs.splitDisplay.innerHTML =
+                "<span>비주류(술 안 마신) 인원 " + rc.nonDrinkerCount + "명</span>" +
+                '<span class="change">눌러서 바꾸기</span>';
+              refs.splitDisplay.setAttribute(
+                "aria-label",
+                round.label + " 비주류 인원 " + rc.nonDrinkerCount + "명, 눌러서 바꾸기"
+              );
+            }
+
+            var helper = round.splitAlcohol
+              ? "술 마신 인원 " + rc.drinkerCount + "명 · 비주류 인원 " + rc.nonDrinkerCount + "명"
+              : "전원 똑같이 나눠요";
+            if (rc.nonDrinkerCount > 0 && round.splitAlcohol && round.alcoholAmount > 0) {
+              helper += " · 별도 정산 술값은 비주류 인원에게서 빼고 나눠요";
+            }
+            if (round.sponsorshipAmount > 0) {
+              helper += " · 찬조금 제외하고 나눌 금액 " + won(rc.splitAmount);
+            }
+            refs.helper.textContent = helper;
+
+            var html =
+              '<p class="line">' + esc(round.label) + " 총액 " + won(rc.total) +
+              '<span class="sub">걷을 금액 ' + won(rc.collected) + " · " +
+              (rc.remainder >= 0 ? "잔금 " + won(rc.remainder) : won(-rc.remainder) + " 부족") +
+              "</span></p>";
+            if (round.participantCount > 0 && rc.total > 0) {
+              html +=
+                '<div class="share-grid">' +
+                  '<div class="share-box"><p class="who">술 마신 사람 1인당</p>' +
+                    '<p class="amt">' + (rc.drinkerCount > 0 ? won(rc.drinkerShare) : "—") + "</p>" +
+                    (rc.drinkerCount > 0 && round.splitAlcohol && round.alcoholAmount > 0
+                      ? '<p class="note">별도 정산 술값 포함</p>' : "") +
+                  "</div>" +
+                  '<div class="share-box"><p class="who">술 안 마신 사람 1인당</p>' +
+                    '<p class="amt">' + (rc.nonDrinkerCount > 0 ? won(rc.nonDrinkerShare) : "—") + "</p>" +
+                    (rc.nonDrinkerCount > 0 && round.splitAlcohol && round.alcoholAmount > 0
+                      ? '<p class="note">별도 정산 술값 제외</p>' : "") +
+                  "</div>" +
+                "</div>";
+            }
+            refs.result.innerHTML = html;
+            refs.warnings.innerHTML = rc.warnings
+              .map(function (w) { return '<p class="warning">' + esc(w) + "</p>"; })
+              .join("");
+          });
+
+          if (payload.rounds.length < MAX_ROUNDS) {
+            addRoundBtn.hidden = false;
+            addRoundBtn.textContent = "+ " + (payload.rounds.length + 1) + "차 추가";
+          } else {
+            addRoundBtn.hidden = true;
+          }
+
+          /* result */
+          if (!hasResult) {
+            resultBody.innerHTML =
+              '<p class="empty-note">차수마다 총액과 인원수를 넣으면 1인당 금액과 잔금이 바로 계산돼요. ' +
+              "별도 정산 술값과 찬조금은 있을 때만 넣으면 돼요.</p>";
+          } else {
+            var drinkerBreakdown = activeRounds
+              .map(function (rc) { return esc(rc.round.label) + " " + won(rc.drinkerShare); })
+              .join(" + ");
+            var nonDrinkerBreakdown = activeRounds
+              .map(function (rc) { return esc(rc.round.label) + " " + won(rc.nonDrinkerShare); })
+              .join(" + ");
+            var listItems = activeRounds.map(function (rc) {
+              var meta =
+                "참석 " + rc.round.participantCount + "명 · 술 마심 " + rc.drinkerCount +
+                "명 · 안 마심 " + rc.nonDrinkerCount + "명";
+              if (rc.round.splitAlcohol && rc.round.alcoholAmount > 0) {
+                meta += " · 별도 정산 술값 " + won(rc.round.alcoholAmount);
+              }
+              if (rc.round.sponsorshipAmount > 0) {
+                meta += " · 찬조금 " + won(rc.round.sponsorshipAmount) + " 제외하고 " + won(rc.splitAmount) + " 나눔";
+              }
+              var shares = "";
+              if (rc.drinkerCount > 0) shares += "술 마신 사람 " + won(rc.drinkerShare);
+              if (rc.drinkerCount > 0 && rc.nonDrinkerCount > 0) shares += " · ";
+              if (rc.nonDrinkerCount > 0) shares += "술 안 마신 사람 " + won(rc.nonDrinkerShare);
+              return (
+                "<li>" +
+                  '<div class="row"><p class="name">' + esc(rc.round.label) +
+                    (rc.round.place ? '<span class="place">' + esc(rc.round.place) + "</span>" : "") +
+                  '</p><p class="total">' + won(rc.total) + "</p></div>" +
+                  '<p class="meta">' + meta + "</p>" +
+                  '<p class="shares">' + shares + "</p>" +
+                  '<p class="meta">걷을 금액 ' + won(rc.collected) + " · " +
+                    (rc.remainder >= 0 ? "잔금 " + won(rc.remainder) : won(-rc.remainder) + " 부족") +
+                  "</p>" +
+                "</li>"
+              );
+            }).join("");
+
+            resultBody.innerHTML =
+              '<div class="num sum-grid">' +
+                '<div class="sum-box green">' +
+                  '<p class="who">술 마신 사람<span class="sub">전 차수 모두 참석한 경우</span></p>' +
+                  '<p class="amt">' + won(calc.drinkerAllShare) + "</p>" +
+                  '<p class="breakdown">' + drinkerBreakdown + "</p>" +
+                "</div>" +
+                '<div class="sum-box plain">' +
+                  '<p class="who">술 안 마신 사람<span class="sub">전 차수 모두 참석한 경우' +
+                    (calc.alcoholTotal > 0 ? " · 별도 정산 술값 제외" : "") + "</span></p>" +
+                  '<p class="amt">' + won(calc.nonDrinkerAllShare) + "</p>" +
+                  '<p class="breakdown">' + nonDrinkerBreakdown + "</p>" +
+                "</div>" +
+              "</div>" +
+              '<p class="guide">※ 합산 금액은 1차부터 3차까지 전부 참석해 매번 술을 마신 사람 / 매번 안 ' +
+              "마신 사람 기준이에요. 중간에 귀가했거나 차수마다 술 여부가 바뀐 사람은 " +
+              "합산 금액이 아니라 아래 차수별 금액 중 해당 차수만 골라 더해 주세요.</p>" +
+              '<ul class="num active-list">' + listItems + "</ul>" +
+              '<p class="num amber-note">' +
+                fmt(payload.roundingUnit) + "원 단위로 올림해 걷으면 합계 " + won(calc.collectedTotal) +
+                (calc.sponsorshipTotal > 0 ? "에 찬조금 " + won(calc.sponsorshipTotal) + "을 더해" : "") +
+                ", 총액 " + won(calc.grandTotal) + "을 빼고 <strong>" +
+                (calc.remainder >= 0 ? "잔금 " + won(calc.remainder) : won(-calc.remainder) + " 부족") +
+                "</strong>" +
+                (calc.remainder >= 0 ? "이 남아요." : "해요. 인원수를 확인해 주세요.") +
+              "</p>" +
+              '<button type="button" class="copy-btn" id="btn-copy">정산 결과 복사하기</button>' +
+              '<p class="copy-caption">복사해서 카톡 단체방에 붙여넣어 보내세요.</p>';
+            document.getElementById("btn-copy").addEventListener("click", copyResult);
+          }
+
+          /* unit picker */
+          Array.prototype.forEach.call(unitOptions.children, function (btn) {
+            btn.setAttribute(
+              "aria-pressed",
+              Number(btn.getAttribute("data-unit")) === payload.roundingUnit ? "true" : "false"
+            );
+          });
+
+          /* bottom bar */
+          document.getElementById("bar-total").textContent = won(calc.grandTotal);
+          var barLine =
+            (calc.remainder >= 0 ? "잔금" : "부족") +
+            ' <strong class="rem">' + won(Math.abs(calc.remainder)) + "</strong>";
+          if (activeRounds.length > 0) {
+            barLine +=
+              " · " +
+              activeRounds
+                .map(function (rc) { return esc(rc.round.label) + " " + rc.round.participantCount + "명"; })
+                .join(" · ");
+          }
+          document.getElementById("bar-line").innerHTML = barLine;
+        }
+
+        renderToolbar();
+        buildCards();
+        update();
+      })();
+    </script>
+  </body>
+</html>
